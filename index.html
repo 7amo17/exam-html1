@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الامتحان الرسمي في HTML</title>
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --primary-light: #e6ebff;
+            --secondary-color: #7209b7;
+            --accent-color: #f72585;
+            --success-color: #4cc9f0;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --gray-color: #6c757d;
+            --border-radius: 12px;
+            --box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: var(--dark-color);
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--primary-light);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+
+        .subtitle {
+            color: var(--gray-color);
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+        }
+
+        /* التايمر */
+        .timer-container {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: var(--box-shadow);
+        }
+
+        .timer {
+            font-size: 2.8rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            direction: ltr;
+        }
+
+        .timer-label {
+            font-size: 1.2rem;
+            margin-top: 5px;
+            opacity: 0.9;
+        }
+
+        /* نموذج الاسم */
+        .name-section {
+            background-color: var(--light-color);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+            box-shadow: var(--box-shadow);
+        }
+
+        .name-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+        }
+
+        input[type="text"] {
+            padding: 14px;
+            border: 2px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        .required {
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        /* الأسئلة */
+        .questions-container {
+            margin-bottom: 40px;
+        }
+
+        .question-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: var(--box-shadow);
+            border-left: 5px solid var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .question-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .question-title {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .question-number {
+            background-color: var(--primary-color);
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 10px;
+            flex-shrink: 0;
+        }
+
+        .question-text {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background-color: var(--light-color);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .option:hover {
+            background-color: var(--primary-light);
+        }
+
+        .option input[type="radio"] {
+            margin-left: 10px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .text-answer {
+            padding: 14px;
+            border: 2px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            width: 100%;
+            max-width: 500px;
+            transition: var(--transition);
+        }
+
+        .text-answer:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        /* الأزرار */
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            margin-bottom: 60px;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border-radius: var(--border-radius);
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-width: 200px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(67, 97, 238, 0.3);
+        }
+
+        .btn-primary:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-light);
+        }
+
+        /* النتيجة */
+        .result-container {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: var(--box-shadow);
+            display: none;
+            border-top: 8px solid var(--success-color);
+        }
+
+        .result-title {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 2rem;
+        }
+
+        .result-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .result-card {
+            background-color: var(--light-color);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            text-align: center;
+        }
+
+        .result-card h3 {
+            color: var(--gray-color);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .result-value {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .result-grade {
+            color: var(--accent-color);
+        }
+
+        .wrong-answers {
+            margin-top: 30px;
+        }
+
+        .wrong-answers h3 {
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 8px;
+        }
+
+        .wrong-list {
+            list-style-position: inside;
+        }
+
+        .wrong-item {
+            padding: 12px;
+            margin-bottom: 10px;
+            background-color: #fff5f5;
+            border-radius: var(--border-radius);
+            border-right: 4px solid var(--accent-color);
+        }
+
+        /* رسالة الوقت المنتهي */
+        .timeout-message {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .timeout-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .timeout-content h2 {
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .timeout-content p {
+            margin-bottom: 25px;
+            font-size: 1.2rem;
+        }
+
+        /* تطبيق الوسوم المطلوبة */
+        .tags-demo {
+            background-color: var(--light-color);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin: 15px 0;
+            font-size: 1rem;
+        }
+
+        mark {
+            background-color: #ffeb3b;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+
+        /* التجاوب */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .timer {
+                font-size: 2.2rem;
+            }
+
+            .question-card {
+                padding: 20px;
+            }
+
+            .actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .result-details {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .timer {
+                font-size: 1.8rem;
+            }
+
+            .question-title {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .question-number {
+                margin-left: 0;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- رسالة انتهاء الوقت -->
+    <div class="timeout-message" id="timeoutMessage">
+        <div class="timeout-content">
+            <h2>⏰ انتهى وقت الامتحان</h2>
+            <p>لقد انتهى الوقت المخصص للامتحان. سيتم إرسال نتيجتك الآن.</p>
+            <div id="timeoutResult"></div>
+        </div>
+    </div>
+
+    <header class="header">
+        <h1> الامتحان في للغة html معا حمو</h1>
+        <p class="subtitle"> ركز قبل الحل</p>
+        
+        <!-- التايمر -->
+        <div class="timer-container">
+            <div class="timer" id="timer">60:00</div>
+            <div class="timer-label">الوقت المتبقي</div>
+        </div>
+    </header>
+
+    <!-- نموذج الاسم -->
+    <section class="name-section">
+        <h2>معلومات الطالب</h2>
+        <p style="margin-bottom: 15px; color: var(--gray-color);">أدخل اسمك الثنائي للبدء في الامتحان</p>
+        
+        <div class="name-form">
+            <div class="form-group">
+                <label for="studentName">الاسم الثنائي (اسم + اسم الأب) <span class="required">*</span></label>
+                <input type="text" id="studentName" placeholder="مثال: أحمد محمد" required>
+                <small style="color: var(--gray-color); margin-top: 5px;">يجب إدخال الاسم الثنائي كاملاً</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- أسئلة الامتحان -->
+    <section class="questions-container" id="examForm">
+        <h2 style="margin-bottom: 25px; color: var(--secondary-color);">أسئلة الامتحان</h2>
+        
+        <!-- السؤال 1 -->
+        <div class="question-card">
+            <div class="question-title">
+                <span class="question-number">1</span>
+                <span>ما هي الوظيفة الرئيسية للوسم <mark>&lt;mark&gt;</mark> في HTML؟</span>
+            </div>
+            <div class="options-container">
+                <label class="option">
+                    <input type="radio" name="q1" value="a">
+                    <span>تغيير لون النص إلى الأحمر</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q1" value="b">
+                    <span>تمييز النص لأغراض التركيز أو الإشارة</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q1" value="c">
+                    <span>إضافة خلفية داكنة للنص</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q1" value="d">
+                    <span>تحويل النص إلى عنوان فرعي</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- السؤال 2 -->
+        <div class="question-card">
+            <div class="question-title">
+                <span class="question-number">2</span>
+                <span>أي من الوسوم التالية يستخدم لتمثيل النص <b>العريض</b> مع أهمية دلالية قوية؟</span>
+            </div>
+            <div class="options-container">
+                <label class="option">
+                    <input type="radio" name="q2" value="a">
+                    <span>&lt;i&gt;</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q2" value="b">
+                    <span>&lt;strong&gt;</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q2" value="c">
+                    <span>&lt;u&gt;</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q2" value="d">
+                    <span>&lt;mark&gt;</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- السؤال 3 -->
+        <div class="question-card">
+            <div class="question-title">
+                <span class="question-number">3</span>
+                <span>ما هو الاختلاف الأساسي بين وسوم <strong>&lt;b&gt;</strong> و <strong>&lt;strong&gt;</strong> في HTML؟</span>
+            </div>
+            <div class="question-text">
+                <p>اكتب إجابتك في المساحة التالية:</p>
+            </div>
+            <input type="text" class="text-answer" id="q3" placeholder="اكتب إجابتك هنا...">
+        </div>
+
+        <!-- السؤال 4 -->
+        <div class="question-card">
+            <div class="question-title">
+                <span class="question-number">4</span>
+                <span>ما هي الخاصية المستخدمة لتحديد نص بديل للصورة عندما لا يمكن تحميلها؟</span>
+            </div>
+            <div class="options-container">
+                <label class="option">
+                    <input type="radio" name="q4" value="a">
+                    <span>title</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q4" value="b">
+                    <span>src</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q4" value="c">
+                    <span>alt</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q4" value="d">
+                    <span>description</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- السؤال 5 -->
+        <div class="question-card">
+            <div class="question-title">
+                <span class="question-number">5</span>
+                <span>أي من الخيارات التالية يمثل تركيب HTML صحيح لإضافة صورة بعرض 300px وارتفاع 200px؟</span>
+            </div>
+            <div class="options-container">
+                <label class="option">
+                    <input type="radio" name="q5" value="a">
+                    <span>&lt;img src="photo.jpg" size="300x200"&gt;</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q5" value="b">
+                    <span>&lt;image src="photo.jpg" width="300" height="200"&gt;</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q5" value="c">
+                    <span>&lt;img src="photo.jpg" width="300" height="200"&gt;</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q5" value="d">
+                    <span>&lt;picture src="photo.jpg" dimensions="300,200"&gt;</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- السؤال 6 -->
+        <div class="question-card">
+            <div class="question-title">
+                <span class="question-number">6</span>
+                <span>ما هي فائدة السمة <u>title</u> في وسوم HTML المختلفة؟</span>
+            </div>
+            <div class="question-text">
+                <p>اكتب إجابتك في المساحة التالية:</p>
+            </div>
+            <input type="text" class="text-answer" id="q6" placeholder="اكتب إجابتك هنا...">
+        </div>
+
+        <!-- السؤال 7 -->
+        <div class="question-card">
+            <div class="question-title">
+                <span class="question-number">7</span>
+                <span>أي من الوسوم التالية يستخدم لتمثيل النص <i>المائل</i> دون أهمية دلالية؟</span>
+            </div>
+            <div class="options-container">
+                <label class="option">
+                    <input type="radio" name="q7" value="a">
+                    <span>&lt;strong&gt;</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q7" value="b">
+                    <span>&lt;b&gt;</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q7" value="c">
+                    <span>&lt;em&gt;</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q7" value="d">
+                    <span>&lt;i&gt;</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- السؤال 8 -->
+        <div class="question-card">
+            <div class="question-title">
+                <span class="question-number">8</span>
+                <span>ما هو الوسم الصحيح لإنشاء نص منخفض (مثل H<sub>2</sub>O)؟</span>
+            </div>
+            <div class="options-container">
+                <label class="option">
+                    <input type="radio" name="q8" value="a">
+                    <span>&lt;sup&gt;</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q8" value="b">
+                    <span>&lt;low&gt;</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q8" value="c">
+                    <span>&lt;sub&gt;</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q8" value="d">
+                    <span>&lt;small&gt;</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- السؤال 9 -->
+        <div class="question-card">
+            <div class="question-title">
+                <span class="question-number">9</span>
+                <span>ما هو الفرق بين وسوم <em>&lt;em&gt;</em> و <i>&lt;i&gt;</i> في HTML من الناحية الدلالية؟</span>
+            </div>
+            <input type="text" class="text-answer" id="q9" placeholder="اكتب إجابتك هنا...">
+        </div>
+
+        <!-- السؤال 10 -->
+        <div class="question-card">
+            <div class="question-title">
+                <span class="question-number">10</span>
+                <span>أي من الوسوم التالية يستخدم لتمثيل النص المحذوف أو المشطوب؟</span>
+            </div>
+            <div class="options-container">
+                <label class="option">
+                    <input type="radio" name="q10" value="a">
+                    <span>&lt;delete&gt;</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q10" value="b">
+                    <span>&lt;strike&gt;</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q10" value="c">
+                    <span>&lt;del&gt;</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q10" value="d">
+                    <span>&lt;remove&gt;</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- السؤال 11 -->
+        <div class="question-card">
+            <div class="question-title">
+                <span class="question-number">11</span>
+                <span>أي من الخيارات التالية يمثل تركيب HTML صحيح لإضافة ملف صوتي مع ضوابط التشغيل؟</span>
+            </div>
+            <div class="options-container">
+                <label class="option">
+                    <input type="radio" name="q11" value="a">
+                    <span>&lt;sound src="audio.mp3" controls&gt;&lt;/sound&gt;</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q11" value="b">
+                    <span>&lt;audio src="audio.mp3" controls&gt;&lt;/audio&gt;</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q11" value="c">
+                    <span>&lt;mp3 src="audio.mp3" play&gt;&lt;/mp3&gt;</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q11" value="d">
+                    <span>&lt;media src="audio.mp3" type="audio"&gt;&lt;/media&gt;</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- السؤال 12 -->
+        <div class="question-card">
+            <div class="question-title">
+                <span class="question-number">12</span>
+                <span>ما هو الوسم المستخدم لجعل النص يظهر بحجم أصغر من النص المحيط به؟</span>
+            </div>
+            <div class="options-container">
+                <label class="option">
+                    <input type="radio" name="q12" value="a">
+                    <span>&lt;tiny&gt;</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q12" value="b">
+                    <span>&lt;mini&gt;</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q12" value="c">
+                    <span>&lt;small&gt;</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q12" value="d">
+                    <span>&lt;little&gt;</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- السؤال 13 -->
+        <div class="question-card">
+            <div class="question-title">
+                <span class="question-number">13</span>
+                <span>ما هو الوسم الصحيح لإنشاء نص مرتفع (مثل x<sup>2</sup>)؟</span>
+            </div>
+            <div class="options-container">
+                <label class="option">
+                    <input type="radio" name="q13" value="a">
+                    <span>&lt;sup&gt;</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q13" value="b">
+                    <span>&lt;high&gt;</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q13" value="c">
+                    <span>&lt;top&gt;</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q13" value="d">
+                    <span>&lt;raised&gt;</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- السؤال 14 -->
+        <div class="question-card">
+            <div class="question-title">
+                <span class="question-number">14</span>
+                <span>أي من العبارات التالية تصف بشكل صحيح هيكل مستند HTML الأساسي؟</span>
+            </div>
+            <div class="options-container">
+                <label class="option">
+                    <input type="radio" name="q14" value="a">
+                    <span>يبدأ بـ &lt;!DOCTYPE html&gt; ويحتوي على وسوم &lt;html&gt; و &lt;head&gt; و &lt;body&gt;</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q14" value="b">
+                    <span>يبدأ بـ &lt;html&gt; مباشرة دون حاجة لـ DOCTYPE</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q14" value="c">
+                    <span>يحتوي فقط على وسوم &lt;head&gt; و &lt;body&gt; داخل &lt;document&gt;</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q14" value="d">
+                    <span>يبدأ بـ &lt;!HTML&gt; ثم &lt;head&gt; ثم &lt;body&gt;</span>
+                </label>
+            </div>
+        </div>
+    </section>
+
+    <!-- الأزرار -->
+    <div class="actions">
+        <button class="btn btn-secondary" onclick="resetExam()">إعادة تعيين</button>
+        <button class="btn btn-primary" id="submitBtn" onclick="calculateResult()" disabled>عرض النتيجة وإرسالها</button>
+    </div>
+
+    <!-- نتيجة الامتحان -->
+    <section class="result-container" id="resultContainer">
+        <h2 class="result-title">📊 نتيجة الامتحان</h2>
+        
+        <div class="result-details">
+            <div class="result-card">
+                <h3>الاسم</h3>
+                <div class="result-value" id="resultName">-</div>
+            </div>
+            <div class="result-card">
+                <h3>الدرجة</h3>
+                <div class="result-value result-grade" id="resultScore">0/14</div>
+            </div>
+            <div class="result-card">
+                <h3>النسبة المئوية</h3>
+                <div class="result-value" id="resultPercentage">0%</div>
+            </div>
+        </div>
+
+        <div class="wrong-answers" id="wrongAnswersSection">
+            <h3>الأسئلة الخطأ</h3>
+            <ul class="wrong-list" id="wrongAnswersList"></ul>
+        </div>
+    </section>
+
+    <!-- قسم الأمثلة على الوسوم -->
+    <div class="tags-demo" style="margin-top: 30px;">
+        <p>أمثلة على الوسوم المطلوبة في الامتحان:</p>
+        <p><b>نص عريض</b>, <strong>نص مهم</strong>, <i>نص مائل</i>, <em>نص مؤكد</em>, 
+        <u>نص مسطر</u>, <del>نص محذوف</del>, H<sub>2</sub>O, x<sup>2</sup>, <small>نص صغير</small>, 
+        <mark>نص مميز</mark></p>
+    </div>
+
+    <script>
+        // تعريف المتغيرات
+        let timeLeft = 60 * 60; // 60 دقيقة بالثواني
+        let timerInterval;
+        let examSubmitted = false;
+        
+        // إجابات الامتحان الصحيحة
+        const correctAnswers = {
+            q1: 'b', // mark tag
+            q2: 'b', // strong
+            q3: 'b هو للعرض فقط بينما strong له أهمية دلالية', // b vs strong
+            q4: 'c', // alt
+            q5: 'c', // img with width and height
+            q6: 'توفير معلومات إضافية تظهر عند تمرير المؤشر', // title attribute
+            q7: 'd', // i tag
+            q8: 'c', // sub
+            q9: 'em للتأكيد الدلالي بينما i للمظهر فقط', // em vs i
+            q10: 'c', // del
+            q11: 'b', // audio with controls
+            q12: 'c', // small
+            q13: 'a', // sup
+            q14: 'a' // DOCTYPE html structure
+        };
+        
+        // التصحيح المرن للإجابات النصية
+        const flexibleAnswers = {
+            q3: ['دلالي', 'دلالية', 'semantic', 'معنى', 'أهمية', 'strong', 'قوي', 'b للعرض', 'strong للدلالة'],
+            q6: ['معلومات إضافية', 'تظهر عند التمرير', 'عند تمرير المؤشر', 'تلميح', 'tooltip', 'شرح', 'title', 'عنوان'],
+            q9: ['دلالي', 'دلالية', 'semantic', 'معنى', 'أهمية', 'تأكيد', 'emphasis', 'em للتأكيد', 'i للمظهر']
+        };
+        
+        /*
+        =============================================
+        إعدادات التليجرام - للمطور فقط
+        =============================================
+        
+        ضع هنا توكن البوت الخاص بك:
+        EXAMPLE: const TELEGRAM_BOT_TOKEN = '1234567890:ABCdefGHIjklMNOpqrSTUvwxYZ';
+        */
+        const TELEGRAM_BOT_TOKEN = '7903542020:AAG-Kv90O7Un3E_G8VdYsyYG19SW9B2_ttY'; // ضع توكن البوت هنا بين علامتي الاقتباس
+        
+        /*
+        ضع هنا Chat ID الخاص بك:
+        EXAMPLE: const TELEGRAM_CHAT_ID = '1234567890';
+        */
+        const TELEGRAM_CHAT_ID = '-5092894595'; // ضع Chat ID هنا بين علامتي الاقتباس
+        
+        // =============================================
+        
+        // بدء التايمر
+        function startTimer() {
+            timerInterval = setInterval(function() {
+                timeLeft--;
+                
+                // تحديث عرض التايمر
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                document.getElementById('timer').textContent = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                // تغيير لون التايمر عند اقتراب النهاية
+                if (timeLeft < 300) { // أقل من 5 دقائق
+                    document.getElementById('timer').style.color = '#f72585';
+                }
+                
+                // انتهاء الوقت
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    endExamTimeout();
+                }
+            }, 1000);
+        }
+        
+        // التحقق من الاسم لتفعيل زر الإرسال
+        document.getElementById('studentName').addEventListener('input', function() {
+            const name = this.value.trim();
+            const submitBtn = document.getElementById('submitBtn');
+            
+            // التحقق من أن الاسم يحتوي على مسافة (اسم ثنائي)
+            if (name.includes(' ') && name.length >= 3) {
+                submitBtn.disabled = false;
+            } else {
+                submitBtn.disabled = true;
+            }
+        });
+        
+        // حساب النتيجة
+        function calculateResult() {
+            // التحقق من الاسم
+            const studentName = document.getElementById('studentName').value.trim();
+            if (!studentName || !studentName.includes(' ')) {
+                alert('الرجاء إدخال الاسم الثنائي (اسم + اسم الأب)');
+                document.getElementById('studentName').focus();
+                return;
+            }
+            
+            // منع إرسال الامتحان مرة أخرى
+            if (examSubmitted) return;
+            examSubmitted = true;
+            
+            let score = 0;
+            let wrongAnswers = [];
+            
+            // تصحيح الأسئلة متعددة الخيارات
+            for (let i = 1; i <= 14; i++) {
+                const questionId = 'q' + i;
+                
+                // تخطي الأسئلة النصية
+                if (i === 3 || i === 6 || i === 9) continue;
+                
+                const selectedOption = document.querySelector(`input[name="${questionId}"]:checked`);
+                
+                if (selectedOption) {
+                    if (selectedOption.value === correctAnswers[questionId]) {
+                        score++;
+                    } else {
+                        wrongAnswers.push(`سؤال ${i}: إجابتك (${selectedOption.value}) - الإجابة الصحيحة (${correctAnswers[questionId]})`);
+                    }
+                } else {
+                    wrongAnswers.push(`سؤال ${i}: لم يتم الإجابة`);
+                }
+            }
+            
+            // تصحيح الأسئلة النصية (المرونة في التصحيح)
+            const textQuestions = ['q3', 'q6', 'q9'];
+            textQuestions.forEach((qId, index) => {
+                const answer = document.getElementById(qId).value.trim().toLowerCase();
+                const correctAnswerKey = correctAnswers[qId].toLowerCase();
+                const flexibleKeys = flexibleAnswers[qId];
+                
+                let isCorrect = false;
+                
+                // التحقق من الإجابة الصحيحة مباشرة
+                if (answer.includes(correctAnswerKey) || correctAnswerKey.includes(answer)) {
+                    isCorrect = true;
+                } else {
+                    // التحقق من المرونة في التصحيح
+                    for (let key of flexibleKeys) {
+                        if (answer.includes(key.toLowerCase())) {
+                            isCorrect = true;
+                            break;
+                        }
+                    }
+                }
+                
+                if (isCorrect && answer.length > 3) {
+                    score++;
+                } else {
+                    const qNumber = (index === 0 ? 3 : index === 1 ? 6 : 9);
+                    wrongAnswers.push(`سؤال ${qNumber}: إجابتك "${answer.substring(0, 30)}..." - الإجابة الصحيحة تحتوي على: ${correctAnswers[qId].substring(0, 50)}...`);
+                }
+            });
+            
+            // عرض النتيجة
+            displayResult(studentName, score, wrongAnswers);
+            
+            // إرسال النتيجة إلى تليجرام
+            sendToTelegram(studentName, score, wrongAnswers);
+            
+            // إيقاف التايمر
+            clearInterval(timerInterval);
+        }
+        
+        // عرض النتيجة
+        function displayResult(name, score, wrongAnswers) {
+            document.getElementById('resultName').textContent = name;
+            document.getElementById('resultScore').textContent = `${score}/14`;
+            
+            const percentage = Math.round((score / 14) * 100);
+            document.getElementById('resultPercentage').textContent = `${percentage}%`;
+            
+            // عرض الأسئلة الخطأ
+            const wrongList = document.getElementById('wrongAnswersList');
+            wrongList.innerHTML = '';
+            
+            if (wrongAnswers.length > 0) {
+                wrongAnswers.forEach(wrong => {
+                    const li = document.createElement('li');
+                    li.className = 'wrong-item';
+                    li.textContent = wrong;
+                    wrongList.appendChild(li);
+                });
+                document.getElementById('wrongAnswersSection').style.display = 'block';
+            } else {
+                document.getElementById('wrongAnswersSection').style.display = 'none';
+            }
+            
+            // إظهار قسم النتيجة
+            document.getElementById('resultContainer').style.display = 'block';
+            
+            // التمرير إلى النتيجة
+            document.getElementById('resultContainer').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // إرسال النتيجة إلى تليجرام - تم تصحيح مشكلة \n
+        function sendToTelegram(name, score, wrongAnswers) {
+            // التحقق من وجود التوكن وChat ID
+            if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID || 
+                TELEGRAM_BOT_TOKEN === '' || TELEGRAM_CHAT_ID === '') {
+                console.log('لم يتم تعيين إعدادات التليجرام. يرجى إضافة التوكن وChat ID في مكانهما المحدد في الكود.');
+                return;
+            }
+            
+            // إنشاء نص الرسالة باستخدام \n بشكل صحيح
+            let message = `📋 *نتيجة امتحان HTML*\n`;
+            message += `👤 *الطالب:* ${name}\n`;
+            message += `📊 *الدرجة:* ${score}/14\n`;
+            message += `📈 *النسبة:* ${Math.round((score / 14) * 100)}%\n\n`;
+            
+            if (wrongAnswers.length > 0) {
+                message += `❌ *الأسئلة الخطأ:*\n`;
+                wrongAnswers.forEach((wrong, index) => {
+                    if (index < 5) { // إرسال أول 5 أسئلة خطأ فقط لتجنب رسالة طويلة
+                        message += `- ${wrong}\n`;
+                    }
+                });
+                
+                if (wrongAnswers.length > 5) {
+                    message += `\nو ${wrongAnswers.length - 5} أسئلة خطأ أخرى`;
+                }
+            } else {
+                message += `✅ *جميع الإجابات صحيحة*`;
+            }
+            
+            // إرسال الطلب إلى API تليجرام
+            const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+            const params = {
+                chat_id: TELEGRAM_CHAT_ID,
+                text: message,
+                parse_mode: 'Markdown'
+            };
+            
+            // استخدام fetch لإرسال البيانات
+            fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(params)
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('تم إرسال النتيجة إلى تليجرام:', data);
+            })
+            .catch(error => {
+                console.error('خطأ في إرسال النتيجة:', error);
+            });
+        }
+        
+        // انتهاء الوقت
+        function endExamTimeout() {
+            // إظهار رسالة انتهاء الوقت
+            document.getElementById('timeoutMessage').style.display = 'flex';
+            
+            // حساب النتيجة تلقائياً إذا لم يتم إرسالها
+            if (!examSubmitted) {
+                const studentName = document.getElementById('studentName').value.trim();
+                if (!studentName || !studentName.includes(' ')) {
+                    document.getElementById('timeoutResult').innerHTML = 
+                        '<p style="color: #f72585; margin-top: 15px;">لم يتم إدخال الاسم الثنائي، لذلك لن يتم حساب النتيجة.</p>';
+                    return;
+                }
+                
+                // حساب النتيجة تلقائياً
+                let score = 0;
+                let wrongAnswers = [];
+                
+                // تصحيح الأسئلة متعددة الخيارات
+                for (let i = 1; i <= 14; i++) {
+                    const questionId = 'q' + i;
+                    
+                    // تخطي الأسئلة النصية
+                    if (i === 3 || i === 6 || i === 9) continue;
+                    
+                    const selectedOption = document.querySelector(`input[name="${questionId}"]:checked`);
+                    
+                    if (selectedOption && selectedOption.value === correctAnswers[questionId]) {
+                        score++;
+                    } else if (selectedOption) {
+                        wrongAnswers.push(`سؤال ${i}`);
+                    } else {
+                        wrongAnswers.push(`سؤال ${i}`);
+                    }
+                }
+                
+                // تصحيح الأسئلة النصية (افتراضياً خاطئة إذا كانت فارغة)
+                const textQuestions = ['q3', 'q6', 'q9'];
+                textQuestions.forEach((qId, index) => {
+                    const answer = document.getElementById(qId).value.trim();
+                    if (answer.length > 3) {
+                        // تحقق سريع من المحتوى
+                        const qNumber = (index === 0 ? 3 : index === 1 ? 6 : 9);
+                        const correctAnswerKey = correctAnswers[qId].toLowerCase();
+                        
+                        if (answer.toLowerCase().includes(correctAnswerKey.substring(0, 10)) || 
+                            correctAnswerKey.includes(answer.toLowerCase().substring(0, 10))) {
+                            score++;
+                        } else {
+                            wrongAnswers.push(`سؤال ${qNumber}`);
+                        }
+                    } else {
+                        const qNumber = (index === 0 ? 3 : index === 1 ? 6 : 9);
+                        wrongAnswers.push(`سؤال ${qNumber}`);
+                    }
+                });
+                
+                // عرض النتيجة في رسالة الوقت المنتهي
+                const percentage = Math.round((score / 14) * 100);
+                document.getElementById('timeoutResult').innerHTML = 
+                    `<div style="background-color: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 15px;">
+                        <p><strong>الاسم:</strong> ${studentName}</p>
+                        <p><strong>الدرجة:</strong> ${score}/14 (${percentage}%)</p>
+                        <p><strong>عدد الأسئلة الخطأ:</strong> ${wrongAnswers.length}</p>
+                    </div>`;
+                
+                // إرسال النتيجة إلى تليجرام
+                sendToTelegram(studentName, score, wrongAnswers);
+            }
+        }
+        
+        // إعادة تعيين الامتحان
+        function resetExam() {
+            if (confirm('هل تريد إعادة تعيين جميع الإجابات؟ سيتم مسح جميع إجاباتك.')) {
+                // مسح جميع الإجابات
+                document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                    radio.checked = false;
+                });
+                
+                document.querySelectorAll('.text-answer').forEach(input => {
+                    input.value = '';
+                });
+                
+                // إعادة تعيين النتيجة
+                document.getElementById('resultContainer').style.display = 'none';
+                examSubmitted = false;
+                
+                // إعادة تعيين التايمر
+                clearInterval(timerInterval);
+                timeLeft = 60 * 60;
+                document.getElementById('timer').textContent = '60:00';
+                document.getElementById('timer').style.color = 'white';
+                
+                // إعادة تشغيل التايمر
+                startTimer();
+                
+                // تعطيل زر الإرسال
+                document.getElementById('submitBtn').disabled = true;
+                
+                // إخفاء رسالة الوقت المنتهي
+                document.getElementById('timeoutMessage').style.display = 'none';
+            }
+        }
+        
+        // بدء التايمر عند تحميل الصفحة
+        window.onload = function() {
+            startTimer();
+        };
+    </script>
+</body>
+</html>
